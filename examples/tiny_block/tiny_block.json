@@ -1,0 +1,14 @@
+{
+  "name": "tiny_block",
+  "inputs": [{"name": "x", "shape": [1, 4], "dtype": "int8"}],
+  "outputs": ["out"],
+  "nodes": [
+    {"op": "matmul", "name": "qkv", "inputs": ["x", "W"]},
+    {"op": "add",    "name": "y",   "inputs": ["qkv", "b"]},
+    {"op": "relu",   "name": "out", "inputs": ["y"]}
+  ],
+  "constants": {
+    "W": {"shape": [4, 4], "dtype": "int8", "values": [[1, 0, 0, 1], [0, 2, 0, 0], [0, 0, -1, 0], [1, 0, 0, 1]]},
+    "b": {"shape": [4],    "dtype": "int8", "values": [1, -1, 0, 2]}
+  }
+}

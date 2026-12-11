@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# uv-managed Python + cache (created by install.sh, kept in-tree)
+.uv-python/
+.uv-cache/
+
+# opam + build caches (installed/created by install.sh)
+.opam/
+.opam-bin/
+.xdg-cache/
+
+# HuggingFace downloads under tests/data (regenerated via
+# scripts/export_hf_model.py; removed by run.sh --clean).  The checked-in
+# ONNX fixtures (tiny-gpt2.onnx, tiny-gpt2-12.onnx) stay tracked.
+tests/data/hf-tiny/
+tests/data/hf-cache/
+
+# GateCraft generated artifacts (compiler output)
+build/
+*.sv
+*.isir
+*.hex
+summary.json
+
+# Vendored / downloaded third-party (Interscope + ISIR schema, fetched by
+# install.sh; the OSS CAD Suite lives at third_party/oss-cad-suite/)
+third_party/
+
+# OSS CAD Suite (yosys/sby/solvers, downloaded for the model-checking backend).
+# Legacy repo-root location (and tarballs), kept ignored for older installs.
+oss-cad-suite/
+oss-cad-suite-*.tgz

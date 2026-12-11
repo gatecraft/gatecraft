@@ -1,0 +1,22 @@
+{
+  "name": "sparse_fc",
+  "inputs": [
+    {"name": "a", "shape": [2, 8], "dtype": "int8"}
+  ],
+  "outputs": ["y"],
+  "nodes": [
+    {"op": "sparse_matmul", "name": "y", "inputs": ["a", "w_val", "w_idx"], "attrs": {"k": 8}}
+  ],
+  "constants": {
+    "w_val": {
+      "shape": [4, 3],
+      "dtype": "int8",
+      "values": [[3, -5, 2], [-4, 6, 1], [7, -2, 5], [-6, 3, -7]]
+    },
+    "w_idx": {
+      "shape": [4, 3],
+      "dtype": "uint8",
+      "values": [[0, 2, 1], [3, 0, 3], [1, 3, 0], [2, 1, 2]]
+    }
+  }
+}

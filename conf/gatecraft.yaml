@@ -1,0 +1,61 @@
+# Fixed-point activation format used before LUT/PWL-backed ops.
+activation:
+  width: 16
+  frac: 8
+
+# Fixed-point formats float constants are quantized to, by source dtype.
+default_quant:
+  fp16:    {width: 16, frac: 8}
+  bf16:    {width: 16, frac: 8}
+  fp32:    {width: 16, frac: 8}
+  float16: {width: 16, frac: 8}
+  float32: {width: 16, frac: 8}
+
+# Systolic-array compilation.
+max_pes: 256          # PE budget for auto grid sizing
+auto_systolic: true   # tile every matmul onto a systolic array by default
+
+# Piecewise-linear (PWL) nonlinearity tables.
+pwl:
+  segments: 64        # segments per PWL table
+  slope_frac: 16      # slope fractional bits (Q0.slope_frac)
+  geo_mantissa: 8     # geometric-PWL mantissa fractional bits
+  exp_clamp: 8        # exp clamp range for softmax (x in [-exp_clamp, 0])
+
+# Fixed-point scalar multiplication by a float constant.
+scale_shift: 16       # factor approximated as c / 2**scale_shift
+
+# ISIR spec clock.
+clock_period: "10ns"
+
+# LayerNorm / RMSNorm epsilon.
+norm_eps: 1.0e-5
+
+# Rotary position embedding (RoPE).
+rope:
+  base: 10000.0       # RoPE frequency base
+  max_seq: 2048       # max sequence length (sizes the on-chip cos/sin LUT)
+
+# DRAM weight streaming (off-chip weights for large models).
+stream:
+  weights: null       # null | true | [matmul node names]
+  burst: 1            # weight entries per DMA cycle
+
+# Timeouts (seconds) for the simulator and the check-suite runner.
+sim_timeouts:
+  unit: 600
+  sim: 1800
+  heavy: 5400
+  verilator: 21600
+  iverilog: 3600
+
+# Timeouts (seconds) for the simulator *build* steps.
+sim_build_timeouts:
+  verilator: 1800
+  iverilog: 600
+
+# Flags passed to `verilator --cc --exe --build`.
+verilator_flags: ["-O1", "-j", "8", "-Wno-fatal", "-Wno-WIDTHEXPAND"]
+
+# Verbose flow logging.
+verbose: true

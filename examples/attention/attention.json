@@ -1,0 +1,12 @@
+{
+  "name": "attention_head",
+  "inputs": [
+    {"name": "q",  "shape": [3, 4], "dtype": {"kind": "fixed", "width": 8, "frac": 4, "signed": true}},
+    {"name": "kt", "shape": [4, 3], "dtype": {"kind": "fixed", "width": 8, "frac": 4, "signed": true}},
+    {"name": "v",  "shape": [3, 4], "dtype": {"kind": "fixed", "width": 8, "frac": 4, "signed": true}}
+  ],
+  "outputs": ["out"],
+  "nodes": [
+    {"op": "attention", "name": "out", "inputs": ["q", "kt", "v"]}
+  ]
+}
